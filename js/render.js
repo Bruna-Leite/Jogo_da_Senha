@@ -66,26 +66,26 @@ function comecar(){
             <div class="modes">
                 <label class="n_tenta">
                     <input type="radio" name="max_n" value="15" checked>
-                    <span>15 tentativas</span>
+                    <span>Fácil</span>
                 </label>
                 <label class="n_tenta">
                     <input type="radio" name="max_n" value="10">
-                    <span>10 tentativas</span>
+                    <span>Médio</span>
                 </label>
                 <label class="n_tenta">
                     <input type="radio" name="max_n" value="5">
-                    <span>5 tentativas</span>
+                    <span>Difícil</span>
                 </label>
             </div><br>
             <h2>Variáveis</h2>
             <div class="variables">
                 <label class="var">
                     <input type="radio" name="vars" value="numbers" checked>
-                    <span>Apenas Números</span>
+                    <span>Numérico</span>
                 </label>
                 <label class="var">
                     <input type="radio" name="vars" value="alphanumbers">
-                    <span>Números e Letras</span>
+                    <span>Alfanumérico</span>
                 </label>
             </div><br>
             <input type="button" value="Jogar!" id="jogar">
@@ -142,6 +142,22 @@ function gameplay(mode = "numbers", maxLives = 15){
     `;
     let digitado = "";
     const slots=document.querySelectorAll(".slot");
+    document.addEventListener("keydown", (event) => {
+        const tecla = event.key.toUpperCase();
+        if (/^[0-9A-Z]$/.test(tecla) && digitado.length < 5) {
+            if (numbers.includes(tecla) || letters.includes(tecla)) {
+                digitado += tecla;
+                slots[digitado.length - 1].textContent = tecla;
+            }
+        }
+        if (event.key === "Backspace" && digitado.length > 0) {
+            digitado = digitado.slice(0, -1);
+            slots[digitado.length].textContent = "_";
+        }
+        if (event.key === "Enter") {
+            document.querySelector("#send").click();
+        }
+    });
     document.querySelectorAll("#numeros .tecla, #letras .tecla").forEach(tecla => {
         tecla.addEventListener("click", () => {
             if (digitado.length < 5) {
@@ -192,8 +208,18 @@ function ajuda(){
     </header>
     <main>
         <p>O usuário tem que digitar a senha correta com seu limite de tentativas.
-     Se errar a senha na última tentativa, perde o jogo.</p><br>
-        <p>Antes do jogo começar, você pode selecionar qualquer modo de jogo, porém <b>ficará difícil de acertar</b>.</p>
+     Se errar a senha na última tentativa, perde o jogo. Antes do jogo começar, você pode selecionar qualquer modo de jogo. Clique nas teclas da tela ou use seu teclado para preencher sua senha.</p>
+        <p>Modos disponíveis:</p>
+        <ul>
+            <li>"Numérico": A senha é permitida apenas com números</li>
+            <li>"Alfanumérico": A senha é permitida com letras e números</li>
+        </ul>
+        <p>Dificuldades disponíveis:</p>
+        <ul>
+            <li>"Fácil": O usuário começa com 15 tentativas</li>
+            <li>"Médio": O usuário começa com 10 tentativas</li>
+            <li>"Difícil": O usuário começa com 5 tentativas</li>
+        </ul>
     </main>
     </div>`;
     document.querySelector('#voltar').addEventListener('click', render);
@@ -211,4 +237,3 @@ function render(){
     document.querySelector('#ajuda').addEventListener('click',ajuda);
 }
 render();
-
