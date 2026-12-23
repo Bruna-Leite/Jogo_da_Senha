@@ -1,0 +1,254 @@
+html{
+    height: 100%;
+    display: block;
+}
+
+body, #comecar, #ajuda, #voltar {
+    font-family: "Handjet", sans-serif;
+}
+body{
+    background-color: black;
+    color:white;
+    margin: 0;
+}
+#title {
+    font-size:100px;
+}
+#game {
+    background-color: rgb(113, 112, 112);
+    height: 90vh;
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+#menu-box {
+    background-color: #008f91;
+    border: 2px solid #283131;
+    border-radius: 15px;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+header h1{
+    font-size:50px;
+}
+main p{
+    font-size:25px;
+}
+#lang{
+    margin: 2px;
+}
+h1{
+    text-align: center;
+}
+.line-row{
+    display: flex;
+    flex-direction: column;
+    padding:30px;
+    gap:30px;
+    align-items: center;
+}
+.line-collun{
+    display: grid;
+    grid-column: 2;
+}
+div input[type="button"]{
+    width: 100px;
+    height: 30px;
+    border-radius: 8px;
+    border: solid 3px white;
+    color: black;
+}
+#comecar, #voltar{
+    background-color: rgb(123, 255, 123);
+}
+#comecar:hover, #voltar:hover{
+    background-color: rgb(48, 173, 48);
+}
+#voltar{
+    margin: 5px 5px;
+    width: 70px;
+    height: 25px;
+}
+#ajuda, #mudar{
+    background-color: rgb(255, 205, 113);
+}
+#ajuda:hover, #mudar:hover{
+    background-color: rgb(246, 130, 68);
+}
+#jogar{
+    display: block;
+    background-color:rgb(54, 54, 54);
+    width: 200px;
+    height: 50px;
+    font-size: 30px;
+    margin: 20px auto;
+    color:white;
+    border:3px solid black;
+}
+#jogar:hover{
+    background: linear-gradient(to top,gold,red);
+    color:black;
+}
+#jogar, #voltar, #ajudar, #comecar, #rejogar, #mudar{
+    cursor:pointer;
+}
+#voltar, #ajuda, #comecar{
+    font-size: 20px;
+    height: 40px;
+}
+#senha{
+    background-color: #008f91;
+    border: 2px solid #283131;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 450px;
+    min-height: 70px;
+
+    margin: 30px auto;
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 25px;
+
+    box-sizing: border-box;
+}
+#area-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+#gameplay{
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    height: calc(100% - 40px);
+}
+#historic{
+    background-color: #008f91;
+    width: 80%;
+    max-width: 600px;
+    height: 150px;
+    overflow-y: auto;
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+#historic h2{
+    text-align: center;
+}
+#antes{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+#antes p{
+    font-size: 29px;
+}
+#teclado{
+    border: 2px solid black;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap:20px;
+    max-width: 600px;
+    margin: auto;
+    padding: 5px;
+}
+.tecla{
+    background-color: darkgray;
+    height: 40px;
+    width: 40px;
+    margin: 5px;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.tecla:hover{
+    background-color: rgb(74, 74, 74);
+}
+#numeros, #letras, #more {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+#letras {
+    max-width: 600px;
+}
+#send, #delete {
+    width: 200px;
+}
+#send {
+    background-color:rgb(58, 164, 58);
+}
+#send:hover{
+    background-color: #002700;
+    color:#0F0;
+    border-color:#0F0;
+}
+#delete {
+    background-color: rgb(164, 58, 58);
+}
+#delete:hover{
+    background-color: #270000;
+    color:#F00;
+    border-color:#F00;
+}
+
+.screen{
+    border-radius: 15px;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#gameover{
+    background-color: #910000;
+    text-align: center;
+}
+
+#gameover h1{
+    color:#F00;
+}
+
+#winner{
+    background-color:#1f9100;
+    text-align: center;
+}
+
+#winner h1{
+    color:#0F0;
+}
+
+#rejogar, #mudar{
+    width: 150px;
+    height: 50px;
+}
+
+#rejogar{
+    background-color: rgb(54, 54, 54);
+    color:white;
+    border:3px solid black;
+}
+
+#rejogar:hover{
+    background: linear-gradient(to top,gold,red);
+    color:black;
+}
