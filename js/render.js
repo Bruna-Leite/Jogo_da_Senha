@@ -105,7 +105,7 @@ function gameplay(mode = "numbers", maxLives = 15){
 
     game.innerHTML = `
         <div id="dados">
-            <span id="vidas">Vidas: ${lives}</span>
+            <span id="vidas">Tentativas: ${lives}</span>
         </div>
         <div id="gameplay">
             <div id="area-principal">
